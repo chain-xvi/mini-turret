@@ -1,0 +1,13 @@
+# Assemble and commission
+
+1. Check [the basket](BOM.md) and [power diagram](WIRING.md). Reuse insulated wire, connectors, a USB-C data cable, a charger, stiff cardboard, scrap wood, tape and ties. Gather a meter and soldering tools. Budget any missing supplies first.
+2. With the servo leads and external supply disconnected, plug in USB-C. Run `pio run -t upload` then `pio device monitor` at 115200 baud. Record the randomly generated Mini-Turret Wi-Fi password printed every three seconds. It persists across boots. Erasing flash resets it. Unplug USB-C.
+3. Build the power harness and check for shorts and correct voltage before connecting electronics. Cover joints and add strain relief. Test bare servos without horns. Power up with the charger, join Mini-Turret and open http://192.168.4.1 on one device. Choose manual hold at 90° on each axis. Remove power without moving the shafts.
+4. Laminate a roughly 120 × 90 mm base. Tie the pan servo upright through slots, shaft upwards. Screw on its centred horn and attach a light crossbar about 65 mm long. Tape two 40 mm uprights to the bar with triangular gussets.
+5. Tie the tilt servo to one upright with its shaft horizontal. Fix a 110 × 30 mm shelf to its horn and support the opposite side on a loose coaxial scrap pivot. Balance the loaded shelf around that axis. Use the supplied horn screws. Adjust dimensions to suit the actual parts.
+6. Tape the two sensors to wedges facing about 12° left and right of a central red paper tab. Keep transducers clear. Leave slack around both pivots and secure wires away from horns. Mount the board on insulated standoffs with the antenna clear.
+7. Power up with hands clear. Check small manual movements before trying the limits. Pan spans 55–125° and tilt 70–110°. If positive pan moves left, reverse the pan pulse offset in drive() and reflash. Stop at any binding.
+8. Face a broad backdrop about 1 m away. Clear the sweep and select **Recalibrate and follow**. Both sensors need 16 valid pairs of at least 15 cm. A missing echo shows a dash. If calibration stalls, check each ECHO wire and try a firmer, nearer backdrop.
+9. Move a wide box slowly at about 40 cm. The head should follow the closer side. Cyan indicates lock. Enable the temporary RGB signal to add red only while locked. Manual mode, recalibration, disconnect or a 30-second timeout clears arming. Loss of lock removes red immediately on the next pair. Disable the signal to cancel it. Manual hold stops scanning. Unplug power to stop the servos completely.
+
+If the head hunts, narrow the sensor angles slightly, remove nearby clutter and recalibrate. Tilt probes compare successive ranges and can be fooled by motion. Check the live readings before changing thresholds in src/tracker.h.
